@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: Please cite the paper for the mathematical result and the repository revision for the Lean formalization.
+type: software
+title: "A Proof of Chvátal's Toughness Conjecture (Lean formalization of Theorem 1.2)"
+version: "1.0.0"
+repository-code: "https://github.com/Altifina-Dev/chvatal-toughness"
+authors:
+  - given-names: Guantao
+    family-names: Chen
+  - given-names: Frederic
+    family-names: Folz
+  - given-names: Songling
+    family-names: Shan
+preferred-citation:
+  type: unpublished
+  title: "A Proof of Chvátal's Toughness Conjecture"
+  authors:
+    - given-names: Guantao
+      family-names: Chen
+    - given-names: Frederic
+      family-names: Folz
+    - given-names: Songling
+      family-names: Shan
+  year: 2026
+  month: 12
+  url: "https://github.com/Altifina-Dev/chvatal-toughness/releases/tag/v1.0.0"

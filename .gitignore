@@ -1,0 +1,7 @@
+/manuscript/*.aux
+/manuscript/*.log
+/manuscript/*.out
+/manuscript/*.synctex.gz
+/manuscript/*.toc
+/manuscript/*.xdv
+/lean/.lake/

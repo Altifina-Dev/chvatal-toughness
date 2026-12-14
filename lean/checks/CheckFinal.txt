@@ -1,0 +1,52 @@
+Skipping compiler helper Chvatal.Cells.Links.ball._unsafe_rec
+Skipping compiler helper Chvatal.Cells.Links.Centers.root._unsafe_rec
+Skipping compiler helper Chvatal.Cells.Access.ball._unsafe_rec
+Skipping compiler helper Chvatal.Access.Parents.back._unsafe_rec
+Skipping compiler helper Chvatal.Cells.Branching.Reach._unsafe_rec
+Skipping compiler helper Chvatal.ShortTrees.follow._unsafe_rec
+Skipping compiler helper Chvatal.LocalHall.Branches.place._unsafe_rec
+Skipping compiler helper Chvatal.Access.Levels.width._unsafe_rec
+Skipping compiler helper Chvatal.MakeSwitch.Schedule.target._unsafe_rec
+Skipping compiler helper Chvatal.V49.Longest.Step._unsafe_rec
+Skipping compiler helper Chvatal.V49.Marks.Paths.ball._unsafe_rec
+Skipping compiler helper Chvatal.V49.Quant.Trees.Layered.level._unsafe_rec
+Skipping compiler helper Chvatal.V49.Switch.size._unsafe_rec
+Skipping compiler helper Chvatal.V49.Collector.Centers.root._unsafe_rec
+Audited 12523 entries in 471 modules. Rechecked 11645 bodies including 8175 theorem entries. Skipped 14 helpers.
+The four numerical theorems together reach 32430 safe total declarations.
+'Chvatal.V49.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chvatal.V49.hamilton_connected_10_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chvatal.V49.real_10_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chvatal.V49.cycle_10_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Chvatal.Tough.{u_1} : {V : Type u_1} → SimpleGraph V → ℕ → Prop :=
+fun {V} G t =>
+  ∀ (S : Set V),
+    2 ≤ Nat.card (SimpleGraph.induce Sᶜ G).ConnectedComponent →
+      t * Nat.card (SimpleGraph.induce Sᶜ G).ConnectedComponent ≤ S.ncard
+def Chvatal.V49.HamiltonConnected.{u_1} : {V : Type u_1} → [DecidableEq V] → SimpleGraph V → Prop :=
+fun {V} [DecidableEq V] G => ∀ (x y : V), x ≠ y → ∃ p, p.IsHamiltonian
+def Chvatal.V49.Works.{u} : ℕ → Prop :=
+fun t =>
+  ∀ {V : Type u} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+    3 ≤ Fintype.card V → Chvatal.Tough G t → Chvatal.V49.HamiltonConnected G
+def Chvatal.V49.Theorem_1_2.{u} : Prop :=
+Chvatal.V49.Works (10 ^ 52)
+@Chvatal.V49.theorem_1_2 : Chvatal.V49.Theorem_1_2
+@Chvatal.V49.hamilton_connected_10_52 : ∀ {V : Type u_1} [Finite V] (G : SimpleGraph V),
+  3 ≤ Nat.card V →
+    (∀ (S : Set V),
+        2 ≤ Nat.card (SimpleGraph.induce Sᶜ G).ConnectedComponent →
+          10 ^ 52 * Nat.card (SimpleGraph.induce Sᶜ G).ConnectedComponent ≤ S.ncard) →
+      ∀ (x y : V), x ≠ y → ∃ p, p.support.Nodup ∧ (∀ (z : V), z ∈ p.support) ∧ p.length + 1 = Nat.card V
+@Chvatal.V49.real_10_52 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  3 ≤ Fintype.card V →
+    (∀ (S : Set V),
+        2 ≤ Nat.card (SimpleGraph.induce Sᶜ G).ConnectedComponent →
+          10 ^ 52 * ↑(Nat.card (SimpleGraph.induce Sᶜ G).ConnectedComponent) ≤ ↑S.ncard) →
+      Chvatal.V49.HamiltonConnected G
+@Chvatal.V49.cycle_10_52 : ∀ {V : Type u_1} [Finite V] (G : SimpleGraph V),
+  3 ≤ Nat.card V →
+    (∀ (S : Set V),
+        2 ≤ Nat.card (SimpleGraph.induce Sᶜ G).ConnectedComponent →
+          10 ^ 52 * Nat.card (SimpleGraph.induce Sᶜ G).ConnectedComponent ≤ S.ncard) →
+      ∃ v p, p.IsCycle ∧ p.length = Nat.card V ∧ ∀ (x : V), x ∈ p.support

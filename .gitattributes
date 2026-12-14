@@ -1,0 +1,7 @@
+*.md text eol=lf
+*.tex text eol=lf
+*.pdf binary
+*.cff text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+lean/** text eol=lf
